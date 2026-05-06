@@ -1,0 +1,25 @@
+dataset_name: orders
+
+stage1:
+      source: raw.orders
+      target: clean.orders
+
+      expected_schema:
+        - [order_id, int]
+        - [customer_id, int]
+        - [amount, float]
+        - [order_date, date]
+
+stage2:
+      source: clean.orders
+      target: prepared.fact_orders
+
+      expected_schema:
+        - [order_id, int]
+        - [customer_id, int]
+        - [order_date, date]
+        - [amount, float]
+        - [tax_amount, float]
+        - [total_amount, float]
+        - [order_month, int]
+      
